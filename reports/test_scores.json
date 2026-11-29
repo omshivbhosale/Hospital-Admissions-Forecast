@@ -1,0 +1,102 @@
+{
+  "test_window": [
+    "2025-11-01",
+    "2026-10-31"
+  ],
+  "pool": "50 states and DC",
+  "note": "scored once, after the configuration was locked on validation",
+  "covid": [
+    {
+      "horizon": 1,
+      "n": 2703,
+      "model_mae": 11.0,
+      "b1_mae": 13.1,
+      "b2_mae": 86.1,
+      "coverage80": 0.68,
+      "offset_log": 0.016
+    },
+    {
+      "horizon": 2,
+      "n": 2703,
+      "model_mae": 15.0,
+      "b1_mae": 19.6,
+      "b2_mae": 86.1,
+      "coverage80": 0.661,
+      "offset_log": 0.054
+    },
+    {
+      "horizon": 3,
+      "n": 2703,
+      "model_mae": 20.8,
+      "b1_mae": 26.2,
+      "b2_mae": 86.1,
+      "coverage80": 0.646,
+      "offset_log": 0.092
+    },
+    {
+      "horizon": 4,
+      "n": 2703,
+      "model_mae": 28.2,
+      "b1_mae": 32.4,
+      "b2_mae": 86.1,
+      "coverage80": 0.609,
+      "offset_log": 0.151
+    }
+  ],
+  "flu": [
+    {
+      "horizon": 1,
+      "n": 2703,
+      "model_mae": 31.6,
+      "b1_mae": 40.2,
+      "b2_mae": 132.0,
+      "coverage80": 0.922,
+      "offset_log": 0.28
+    },
+    {
+      "horizon": 2,
+      "n": 2703,
+      "model_mae": 54.1,
+      "b1_mae": 69.4,
+      "b2_mae": 132.0,
+      "coverage80": 0.934,
+      "offset_log": 0.525
+    },
+    {
+      "horizon": 3,
+      "n": 2703,
+      "model_mae": 70.9,
+      "b1_mae": 92.4,
+      "b2_mae": 132.0,
+      "coverage80": 0.961,
+      "offset_log": 0.795
+    },
+    {
+      "horizon": 4,
+      "n": 2703,
+      "model_mae": 85.3,
+      "b1_mae": 109.9,
+      "b2_mae": 132.0,
+      "coverage80": 0.963,
+      "offset_log": 1.01
+    }
+  ],
+  "rsv": [
+    {
+      "horizon": 1,
+      "note": "not enough history before the calibration window"
+    },
+    {
+      "horizon": 2,
+      "note": "not enough history before the calibration window"
+    },
+    {
+      "horizon": 3,
+      "note": "not enough history before the calibration window"
+    },
+    {
+      "horizon": 4,
+      "note": "not enough history before the calibration window"
+    }
+  ]
+}
