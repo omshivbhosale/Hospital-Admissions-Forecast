@@ -1,0 +1,52 @@
+jurisdiction,state_name,hhs_region
+AK,Alaska,Region 10
+AL,Alabama,Region 4
+AR,Arkansas,Region 6
+AZ,Arizona,Region 9
+CA,California,Region 9
+CO,Colorado,Region 8
+CT,Connecticut,Region 1
+DC,District of Columbia,Region 3
+DE,Delaware,Region 3
+FL,Florida,Region 4
+GA,Georgia,Region 4
+HI,Hawaii,Region 9
+IA,Iowa,Region 7
+ID,Idaho,Region 10
+IL,Illinois,Region 5
+IN,Indiana,Region 5
+KS,Kansas,Region 7
+KY,Kentucky,Region 4
+LA,Louisiana,Region 6
+MA,Massachusetts,Region 1
+MD,Maryland,Region 3
+ME,Maine,Region 1
+MI,Michigan,Region 5
+MN,Minnesota,Region 5
+MO,Missouri,Region 7
+MS,Mississippi,Region 4
+MT,Montana,Region 8
+NC,North Carolina,Region 4
+ND,North Dakota,Region 8
+NE,Nebraska,Region 7
+NH,New Hampshire,Region 1
+NJ,New Jersey,Region 2
+NM,New Mexico,Region 6
+NV,Nevada,Region 9
+NY,New York,Region 2
+OH,Ohio,Region 5
+OK,Oklahoma,Region 6
+OR,Oregon,Region 10
+PA,Pennsylvania,Region 3
+RI,Rhode Island,Region 1
+SC,South Carolina,Region 4
+SD,South Dakota,Region 8
+TN,Tennessee,Region 4
+TX,Texas,Region 6
+UT,Utah,Region 8
+VA,Virginia,Region 3
+VT,Vermont,Region 1
+WA,Washington,Region 10
+WI,Wisconsin,Region 5
+WV,West Virginia,Region 3
+WY,Wyoming,Region 8

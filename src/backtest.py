@@ -1,15 +1,15 @@
 """Rolling-origin backtest helpers. A forecast made at an origin week may only see weeks up to that origin."""
 
-import json
-from pathlib import Path
-
 import pandas as pd
 
 HORIZONS = (1, 2, 3, 4)
 TERRITORIES = {"AS", "GU", "MP", "PR", "VI"}
 AGGREGATES = {"USA"} | {f"Region {i}" for i in range(1, 11)}
+# Seasons, by target week. Each season's intervals are calibrated on the season before it.
+CALIBRATION = (pd.Timestamp("2023-11-01"), pd.Timestamp("2024-04-30"))  # last full winter before the 2024 gap
 VALIDATION = (pd.Timestamp("2024-11-01"), pd.Timestamp("2025-10-31"))
 TEST = (pd.Timestamp("2025-11-01"), pd.Timestamp("2026-10-31"))
+LIVE_START = pd.Timestamp("2026-11-01")  # forecasts for target weeks from here on are scored as they are reported
 
 
 def state_codes(df: pd.DataFrame) -> list[str]:
@@ -73,33 +73,3 @@ def mae_by_horizon(errors: pd.DataFrame, jurisdictions=None, window=None) -> pd.
         b2_mae=("err_b2", "mean"),
         n=("actual", "size"),
     )
-
-
-def write_baseline_report(df: pd.DataFrame, path: str = "reports/backtest_baselines.json") -> None:
-    """Write MAE per virus, horizon and window for both baselines."""
-    states = state_codes(df)
-    report = {
-        "notes": {
-            "headline_pool": "50 states and DC",
-            "validation_window": [str(VALIDATION[0].date()), str(VALIDATION[1].date())],
-            "test_window": [str(TEST[0].date()), str(TEST[1].date())],
-        }
-    }
-    for target in ["covid", "flu", "rsv"]:
-        errs = baseline_errors(df, target)
-        report[target] = {}
-        for label, jurisdictions, window in [
-            ("states_validation", states, VALIDATION),
-            ("states_test", states, TEST),
-            ("michigan_validation", ["MI"], VALIDATION),
-            ("michigan_test", ["MI"], TEST),
-            ("usa_validation", ["USA"], VALIDATION),
-            ("usa_test", ["USA"], TEST),
-        ]:
-            m = mae_by_horizon(errs, jurisdictions=jurisdictions, window=window)
-            report[target][label] = {
-                str(h): {"b1_mae": round(float(r.b1_mae), 2), "b2_mae": round(float(r.b2_mae), 2), "n": int(r.n)}
-                for h, r in m.iterrows()
-            }
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(report, indent=2))

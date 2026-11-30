@@ -1,23 +1,17 @@
-"""Full pipeline: download -> clean -> baseline report -> dashboard tables."""
+"""Run the full pipeline.
 
-from src.backtest import write_baseline_report
-from src.clean import load_tidy
-from src.data import RAW_DIR, download
-from src.export import export_validation
-from src.forecast import export_latest
+  python -m scripts.run_pipeline                    # download, validation season, live forecasts, tables
+  python -m scripts.run_pipeline --skip-download    # reuse the latest file in data/raw/
+  python -m scripts.run_pipeline --final            # also score the test season (see RESULTS.md)
+"""
 
+import argparse
 
-def main(skip_download: bool = False) -> None:
-    if not skip_download:
-        download(RAW_DIR)
-
-    df = load_tidy()
-    write_baseline_report(df)
-    export_validation(df)
-    export_latest(df)
-    print("pipeline done")
-
+from src.run import main
 
 if __name__ == "__main__":
-    import sys
-    main(skip_download="--skip-download" in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--final", action="store_true", help="score the test season")
+    parser.add_argument("--skip-download", action="store_true", help="reuse the latest raw file")
+    args = parser.parse_args()
+    main(final=args.final, skip_download=args.skip_download)

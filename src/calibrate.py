@@ -1,16 +1,17 @@
-"""Conformalized quantile regression (CQR): shift each interval edge by an offset estimated on a
-calibration window that comes before validation. Validation is only used to report, never to choose."""
+"""Conformalized quantile regression (CQR) for the 80% and 95% intervals.
+
+Each season's intervals are widened or narrowed by an offset estimated on the season before it, from
+forecasts made by the same rolling procedure. The offset therefore reflects the errors of the same kind
+of model it is applied to. The season being scored is never used to set its own offset.
+"""
 
 import numpy as np
 import pandas as pd
 
-from src.backtest import VALIDATION
-from src.models import FEATURES, QUANTILES, build_pool, fit_quantile_models
+from src.models import INTERVALS, MEDIAN
 
-CAL_START = pd.Timestamp("2023-11-01")
-CAL_END = pd.Timestamp("2024-04-30")
-MIN_STATES = 40   # the pooled model needs many states with history before the calibration window
-MIN_ROWS = 2000
+MIN_CAL_ROWS = 500
+MIN_CAL_STATES = 40
 
 
 def cqr_offset(y: np.ndarray, lo: np.ndarray, hi: np.ndarray, level: float = 0.8) -> float:
@@ -21,33 +22,38 @@ def cqr_offset(y: np.ndarray, lo: np.ndarray, hi: np.ndarray, level: float = 0.8
     return float(np.quantile(scores, q_level))
 
 
-def _predict(models, data, tgt):
-    lo, med, hi = (models[q].predict(data[FEATURES]) for q in QUANTILES)
-    return data[tgt].to_numpy(), lo, med, hi
+def season_offsets(cal: pd.DataFrame) -> dict:
+    """Offset per interval level from one virus and horizon's calibration-season forecasts.
+
+    Returns {80: offset or None, 95: offset or None, "n": rows}. None means too few calibration
+    forecasts, and the raw (uncalibrated) interval is used instead.
+    """
+    n = len(cal)
+    if n < MIN_CAL_ROWS or cal["jurisdiction"].nunique() < MIN_CAL_STATES:
+        return {80: None, 95: None, "n": n}
+    out = {"n": n}
+    for level, (lo_q, hi_q) in INTERVALS.items():
+        out[level] = cqr_offset(cal["y"].to_numpy(), cal[f"q{lo_q}"].to_numpy(), cal[f"q{hi_q}"].to_numpy(), level / 100)
+    return out
 
 
-def calibrated_coverage(df, target, horizon):
-    d = build_pool(df, target, horizon)
-    tgt = f"target_h{horizon}"
-    tw = d["week"] + pd.Timedelta(weeks=horizon)
+def apply_offsets(preds: pd.DataFrame, offsets: dict) -> pd.DataFrame:
+    """Add forecast, intervals and baselines in admissions (not log), calibrated where an offset exists.
 
-    cal_train = d[tw < CAL_START].dropna(subset=[tgt])
-    if cal_train["jurisdiction"].nunique() < MIN_STATES or len(cal_train) < MIN_ROWS:
-        return {"horizon": horizon, "note": "not enough history before the calibration window"}
-
-    cal = d[tw.between(CAL_START, CAL_END)].dropna(subset=[tgt, "y_now"])
-    y, lo, _, hi = _predict(fit_quantile_models(cal_train, horizon), cal, tgt)
-    offset = cqr_offset(y, lo, hi)
-
-    val_train = d[tw < VALIDATION[0]].dropna(subset=[tgt])
-    val = d[tw.between(*VALIDATION)].dropna(subset=[tgt, "y_now"])
-    y, lo, _, hi = _predict(fit_quantile_models(val_train, horizon), val, tgt)
-    lo_c, hi_c = lo - offset, hi + offset
-
-    return {
-        "horizon": horizon,
-        "offset_log": round(offset, 3),
-        "raw_coverage80": round(float(((y >= lo) & (y <= hi)).mean()), 3),
-        "calibrated_coverage80": round(float(((y >= lo_c) & (y <= hi_c)).mean()), 3),
-        "n": len(val),
-    }
+    The median always stays inside its interval, even when an offset narrows the interval.
+    """
+    p = preds.copy()
+    med = p[f"q{MEDIAN}"]
+    for level, (lo_q, hi_q) in INTERVALS.items():
+        off = offsets.get(level)
+        lo, hi = p[f"q{lo_q}"], p[f"q{hi_q}"]
+        if off is not None:
+            lo, hi = np.minimum(lo - off, med), np.maximum(hi + off, med)
+        p[f"lo{level}"] = np.clip(np.expm1(lo), 0, None)
+        p[f"hi{level}"] = np.clip(np.expm1(hi), 0, None)
+        p[f"calibrated{level}"] = off is not None
+    p["actual"] = np.expm1(p["y"])
+    p["forecast"] = np.clip(np.expm1(med), 0, None)
+    p["b1"] = np.expm1(p["y_now"])
+    p["b2"] = np.expm1(p["y_ref"])
+    return p

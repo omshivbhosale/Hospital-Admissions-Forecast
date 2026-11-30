@@ -1,0 +1,86 @@
+# Hospital Admissions Forecasting (COVID-19, Influenza, RSV)
+
+Forecasts weekly new hospital admissions for COVID-19, influenza and RSV 1–4 weeks ahead for the 50 US states
+and DC, with 80% and 95% prediction intervals, from CDC's NHSN Weekly Hospital Respiratory Data. Built for a
+hospital capacity-planning dashboard in Power BI.
+
+**Result:** on the 2025–26 test season, a pooled LightGBM quantile model beat carrying the last reported value
+forward for all three viruses at 1–3 weeks ahead (influenza MAE 29.7 vs 40.2 at 1 week, winning in every state).
+On the 2024–25 validation season only influenza held up, so the gain is established for influenza and still
+open for COVID-19 and RSV. Full results, including where it failed: [RESULTS.md](RESULTS.md).
+
+## Test season at a glance (50 states + DC, MAE in admissions per state-week)
+
+| Virus | 1 week: model / last value | 2 weeks | 3 weeks | 4 weeks | 80% interval coverage |
+|---|---|---|---|---|---|
+| COVID-19 | 10.8 / 13.1 | 14.8 / 19.6 | 20.7 / 26.2 | 29.8 / 32.4 | 0.76–0.80 |
+| Influenza | 29.7 / 40.2 | 51.3 / 69.4 | 67.4 / 92.4 | 80.3 / 109.9 | 0.84–0.89 |
+| RSV | 9.0 / 10.3 | 12.2 / 15.6 | 14.8 / 20.9 | 17.5 / 26.2 | 0.91–0.97 |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[CDC NHSN data<br/>weekly, 2020 on] --> B[Download<br/>dated snapshot]
+    B --> C[Clean<br/>one row per state-week<br/>2024 gap flagged]
+    C --> D[Rolling backtest<br/>refit every 4 weeks<br/>on reported weeks only]
+    D --> E[Calibrate intervals<br/>on the previous season]
+    E --> F[Score vs baselines<br/>MAE, coverage, bootstrap CI]
+    E --> G[Live forecasts<br/>logged before the weeks happen]
+    F --> H[Power BI tables]
+    G --> H
+```
+
+- **Model:** LightGBM quantile regression pooled across states, one set per horizon; lags, rolling mean,
+  growth, week of year and state as features, on log counts.
+- **No look-ahead:** every forecast comes from a model trained only on weeks reported before its origin, and a
+  test enforces it.
+- **Honest evaluation:** modeling choices on the 2024–25 season, final scores on 2025–26, intervals for each
+  season calibrated on the season before. Forecasts from November 2026 onwards are logged before the target
+  weeks happen and scored as CDC reports them (`forecasts/log/`).
+- **2024 reporting gap:** May–October 2024 had voluntary reporting, so those weeks are masked and never scored.
+
+## Project structure
+
+```
+src/
+  data.py       download from data.cdc.gov
+  clean.py      one row per jurisdiction and week, 2024 gap flag
+  features.py   lags, rolling mean, growth (past values only)
+  models.py     pooled LightGBM quantile models
+  rolling.py    rolling-origin backtest with refits
+  calibrate.py  conformalized quantile regression offsets
+  evaluate.py   MAE, coverage, interval score, bootstrap CI, states won
+  forecast.py   live forecasts and the forecast log
+  export.py     Power BI tables
+  run.py        the whole pipeline
+scripts/run_pipeline.py
+tests/          pytest, synthetic data only
+notebooks/
+  01_data_exploration.ipynb
+  02_results.ipynb
+reports/        every number in this README and RESULTS.md, as JSON
+forecasts/log/  forecasts saved before their target weeks
+dashboard/      Power BI tables and build guide
+```
+
+## Run it
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q
+
+python -m scripts.run_pipeline --final    # download, backtests, scores, live forecasts, dashboard tables
+```
+
+A full run takes about 30 minutes on a laptop (about 2,000 small models). Rerun weekly to log new forecasts and
+score the earlier ones.
+
+## Data
+
+[Weekly Hospital Respiratory Data (HRD) Metrics by Jurisdiction, NHSN](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/ua7e-t2fy),
+CDC, U.S. Government Works.
+
+This is a portfolio project, not a clinical or public-health tool.
