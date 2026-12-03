@@ -1,5 +1,9 @@
 # Tableau dashboard
 
+Workbook: `hospital_admissions_forecast.twbx` (data extracts packaged inside). Screenshots are in `screenshots/`.
+To refresh it after a new pipeline run, open the workbook, use Data > Refresh All Extracts with the new
+`tables/`, then File > Export Packaged Workbook.
+
 Built in Tableau Desktop Public Edition (free, Mac and Windows). The pipeline writes every table to
 `dashboard/tables/`; each one has `state_name`, `hhs_region` and `virus_name` on every row, so no joins are needed.
 Menu names below may differ slightly between Tableau versions.
@@ -27,9 +31,8 @@ field to type Date, and give `state_name` the geographic role State/Province.
 ## Page 2: Which states are rising (`forecast_next4.csv`)
 
 - Calculated field **Change in 2 weeks**: `(SUM([forecast]) - SUM([last_value])) / SUM([last_value])`, formatted as a percentage.
-- Filter `horizon = 2` and a `virus_name` filter. Double-click `state_name` for a map; color by Change in 2 weeks
-  with a diverging palette centered on 0.
-- Add a sorted bar chart of the same field next to the map; small states are hard to see on a map.
+- Filter `horizon = 2` and a `virus_name` filter. Sorted bar chart of Change in 2 weeks by state (a map is an
+  optional addition; small states are hard to see on one).
 
 ## Page 3: Can you trust it (`scores.csv`)
 

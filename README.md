@@ -17,6 +17,18 @@ open for COVID-19 and RSV. Full results, including where it failed: [RESULTS.md]
 | Influenza | 29.7 / 40.2 | 51.3 / 69.4 | 67.4 / 92.4 | 80.3 / 109.9 | 0.84–0.89 |
 | RSV | 9.0 / 10.3 | 12.2 / 15.6 | 14.8 / 20.9 | 17.5 / 26.2 | 0.91–0.97 |
 
+## Dashboard
+
+Tableau workbook: [dashboard/hospital_admissions_forecast.twbx](dashboard/hospital_admissions_forecast.twbx)
+(opens in the free Tableau Public desktop app). Four pages: the next 4 weeks for one state, which states are
+expected to rise, backtest accuracy against the last-value baseline, and a backtest for one state.
+
+![Next 4 weeks](dashboard/screenshots/1_next_4_weeks.png)
+
+| Which states are rising | Can you trust it |
+|---|---|
+| ![States rising](dashboard/screenshots/2_states_rising.png) | ![Accuracy](dashboard/screenshots/3_can_you_trust_it.png) |
+
 ## How it works
 
 ```mermaid
@@ -61,7 +73,7 @@ notebooks/
   02_results.ipynb
 reports/        every number in this README and RESULTS.md, as JSON
 forecasts/log/  forecasts saved before their target weeks
-dashboard/      Tableau tables and build guide
+dashboard/      Tableau workbook (.twbx), its tables, screenshots
 ```
 
 ## Run it
