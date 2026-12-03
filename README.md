@@ -1,5 +1,7 @@
 # Hospital Admissions Forecasting (COVID-19, Influenza, RSV)
 
+[![tests](https://github.com/omshivbhosale/Hospital-Admissions-Forecast/actions/workflows/tests.yml/badge.svg)](https://github.com/omshivbhosale/Hospital-Admissions-Forecast/actions/workflows/tests.yml)
+
 Forecasts weekly new hospital admissions for COVID-19, influenza and RSV 1–4 weeks ahead for the 50 US states
 and DC, with 80% and 95% prediction intervals, from CDC's NHSN Weekly Hospital Respiratory Data. Built for a
 hospital capacity-planning dashboard in Tableau.
