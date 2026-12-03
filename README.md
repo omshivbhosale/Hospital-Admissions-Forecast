@@ -4,6 +4,8 @@ Forecasts weekly new hospital admissions for COVID-19, influenza and RSV 1–4 w
 and DC, with 80% and 95% prediction intervals, from CDC's NHSN Weekly Hospital Respiratory Data. Built for a
 hospital capacity-planning dashboard in Tableau.
 
+**Interactive dashboard:** [Hospital Admissions Forecast on Tableau Public](https://public.tableau.com/app/profile/omkar.bhosale6092/viz/HospitalAdmissionsForecast/1Next4weeks)
+
 **Result:** on the 2025–26 test season, a pooled LightGBM quantile model beat carrying the last reported value
 forward for all three viruses at 1–3 weeks ahead (influenza MAE 29.7 vs 40.2 at 1 week, winning in every state).
 On the 2024–25 validation season only influenza held up, so the gain is established for influenza and still
@@ -19,7 +21,9 @@ open for COVID-19 and RSV. Full results, including where it failed: [RESULTS.md]
 
 ## Dashboard
 
-Tableau workbook: [dashboard/hospital_admissions_forecast.twbx](dashboard/hospital_admissions_forecast.twbx)
+**Interactive dashboard:** [Hospital Admissions Forecast on Tableau Public](https://public.tableau.com/app/profile/omkar.bhosale6092/viz/HospitalAdmissionsForecast/1Next4weeks)
+
+Workbook file: [dashboard/hospital_admissions_forecast.twbx](dashboard/hospital_admissions_forecast.twbx)
 (opens in the free Tableau Public desktop app). Four pages: the next 4 weeks for one state, which states are
 expected to rise, backtest accuracy against the last-value baseline, and a backtest for one state.
 

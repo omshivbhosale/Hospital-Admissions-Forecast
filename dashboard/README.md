@@ -1,6 +1,6 @@
 # Tableau dashboard
 
-Workbook: `hospital_admissions_forecast.twbx` (data extracts packaged inside). Screenshots are in `screenshots/`.
+Published: [Tableau Public](https://public.tableau.com/app/profile/omkar.bhosale6092/viz/HospitalAdmissionsForecast/1Next4weeks). Workbook: `hospital_admissions_forecast.twbx` (data extracts packaged inside). Screenshots are in `screenshots/`.
 To refresh it after a new pipeline run, open the workbook, use Data > Refresh All Extracts with the new
 `tables/`, then File > Export Packaged Workbook.
 
