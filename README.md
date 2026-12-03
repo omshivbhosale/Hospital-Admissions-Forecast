@@ -21,8 +21,6 @@ open for COVID-19 and RSV. Full results, including where it failed: [RESULTS.md]
 
 ## Dashboard
 
-**Interactive dashboard:** [Hospital Admissions Forecast on Tableau Public](https://public.tableau.com/app/profile/omkar.bhosale6092/viz/HospitalAdmissionsForecast/1Next4weeks)
-
 Workbook file: [dashboard/hospital_admissions_forecast.twbx](dashboard/hospital_admissions_forecast.twbx)
 (opens in the free Tableau Public desktop app). Four pages: the next 4 weeks for one state, which states are
 expected to rise, backtest accuracy against the last-value baseline, and a backtest for one state.
@@ -32,6 +30,8 @@ expected to rise, backtest accuracy against the last-value baseline, and a backt
 | Which states are rising | Can you trust it |
 |---|---|
 | ![States rising](dashboard/screenshots/2_states_rising.png) | ![Accuracy](dashboard/screenshots/3_can_you_trust_it.png) |
+
+![Backtest for one state](dashboard/screenshots/4_backtest_one_state.png)
 
 ## How it works
 
