@@ -1,47 +1,53 @@
-# Power BI dashboard
+# Tableau dashboard
 
-The pipeline writes every table the dashboard needs to `dashboard/tables/`. Rerun
-`python -m scripts.run_pipeline --final` each week, then refresh the report.
+Built in Tableau Desktop Public Edition (free, Mac and Windows). The pipeline writes every table to
+`dashboard/tables/`; each one has `state_name`, `hhs_region` and `virus_name` on every row, so no joins are needed.
+Menu names below may differ slightly between Tableau versions.
 
 ## Tables
 
-| Table | One row per | Key columns |
+| Table | One row per | Use it for |
 |---|---|---|
-| `states.csv` | state (50 + DC) | `jurisdiction`, `state_name`, `hhs_region` |
-| `actuals.csv` | state, week, virus | `admissions`, `in_reporting_gap`, `pct_hospitals_reporting` |
-| `forecast_next4.csv` | state, virus, horizon (from the latest week) | `forecast`, `lo80`, `hi80`, `lo95`, `hi95`, `last_value` |
-| `predictions.csv` | season, state, virus, horizon, origin week | `actual`, `forecast`, `lo80` to `hi95`, `b1`, `b2` |
-| `scores.csv` | season, virus, horizon, slice | `model_mae`, `b1_mae`, `coverage80`, `coverage95`, `share_of_states_won`, `gain_ci_lo`, `gain_ci_hi` |
+| `timeline.csv` | state, virus, week | Page 1: last 26 weeks of actuals (`kind = actual`) followed by 4 forecast weeks (`kind = forecast`) |
+| `forecast_next4.csv` | state, virus, horizon | Page 2: change expected in the next 2 weeks |
+| `scores.csv` | season, virus, horizon, slice | Page 3: accuracy against the baselines, interval coverage |
+| `predictions.csv` | season, state, virus, horizon, week | Page 4: backtest, actual vs forecast for one state |
+| `actuals.csv` | state, virus, week | Full history, if you want a longer view |
 
-**Relationships:** `states[jurisdiction]` one-to-many to `jurisdiction` in `actuals`, `forecast_next4` and
-`predictions`. `scores` stands alone. Set every `*_week` and `week` column to type Date.
+Connect each table as its own data source (Data > New Data Source > Text file). Set every `week` and `*_week`
+field to type Date, and give `state_name` the geographic role State/Province.
 
-## Measures (DAX)
+## Page 1: Next 4 weeks (`timeline.csv`)
 
-These recompute from rows, so every slicer (state, virus, season, horizon) works:
+- Columns: `week` (exact date, continuous). Rows: Measure Values, filtered to `value`, `lo80`, `hi80`, `lo95`, `hi95`.
+- Color by Measure Names: `value` dark; the 80% bounds medium; the 95% bounds light or dashed.
+- Filters (shown as single-value dropdowns): `state_name`, `virus_name`.
+- A text box sheet for the headline: filter `kind = forecast` and `horizon = 2`, show `value` with `lo80` to `hi80`.
 
-```
-Forecast in 2 weeks = CALCULATE(SUM(forecast_next4[forecast]), forecast_next4[horizon] = 2)
-Last reported week = CALCULATE(SUM(forecast_next4[last_value]), forecast_next4[horizon] = 2)
-Change in 2 weeks % = DIVIDE([Forecast in 2 weeks] - [Last reported week], [Last reported week])
+## Page 2: Which states are rising (`forecast_next4.csv`)
 
-MAE model = AVERAGEX(predictions, ABS(predictions[actual] - predictions[forecast]))
-MAE last value (B1) = AVERAGEX(predictions, ABS(predictions[actual] - predictions[b1]))
-Coverage 80% = AVERAGEX(predictions, IF(predictions[actual] >= predictions[lo80] && predictions[actual] <= predictions[hi80], 1, 0))
-Coverage 95% = AVERAGEX(predictions, IF(predictions[actual] >= predictions[lo95] && predictions[actual] <= predictions[hi95], 1, 0))
-```
+- Calculated field **Change in 2 weeks**: `(SUM([forecast]) - SUM([last_value])) / SUM([last_value])`, formatted as a percentage.
+- Filter `horizon = 2` and a `virus_name` filter. Double-click `state_name` for a map; color by Change in 2 weeks
+  with a diverging palette centered on 0.
+- Add a sorted bar chart of the same field next to the map; small states are hard to see on a map.
 
-## Pages
+## Page 3: Can you trust it (`scores.csv`)
 
-1. **Next 4 weeks.** Slicers: `state_name`, `virus`. A line chart of the last 26 weeks of `actuals`
-   followed by `forecast_next4` (forecast plus the 80% and 95% bounds as lighter lines). Cards:
-   *Forecast in 2 weeks*, its 80% range, and *Last reported week*.
-2. **Which states are rising.** A filled map or a sorted bar chart of *Change in 2 weeks %* by state,
-   for the selected virus.
-3. **Can you trust it.** Slicers: `season`, `virus`. Columns of *MAE model* vs *MAE last value (B1)* by
-   horizon; *Coverage 80%* and *Coverage 95%* by horizon with constant lines at 0.80 and 0.95; and a
-   backtest line chart for one state (actual vs the 2-week-ahead forecast with its band).
+- Filter `slice = states`; filters for `season` and `virus_name`.
+- Bars: `horizon` on Columns, Measure Values (`model_mae`, `b1_mae`) side by side. Title: "Forecast error vs
+  carrying the last value forward".
+- Lines: `coverage80` and `coverage95` by `horizon`, with constant reference lines at 0.80 and 0.95.
+- A text box: these are backtests on past seasons; the model's advantage is established for influenza only (see RESULTS.md).
 
-Add a text box on page 3: forecasts are a portfolio project, not guidance for real capacity decisions.
+## Page 4: Backtest for one state (`predictions.csv`)
 
-Save screenshots of each page to `dashboard/screenshots/` for the README.
+- Filters: `state_name`, `virus_name`, `season` (default test), `horizon` (default 2).
+- Columns: `target_week`. Rows: Measure Values `actual`, `forecast`, `lo80`, `hi80`.
+
+Add a footer on every page: portfolio project using CDC NHSN data, not guidance for real capacity decisions.
+
+## Save and share
+
+- **File > Save As** a packaged workbook (`.twbx`) into `dashboard/` so it is in the repo.
+- **Save to Tableau Public** for a public link to put in the README and on your resume.
+- Export each page as an image (or take screenshots) into `dashboard/screenshots/` for the README.

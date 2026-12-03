@@ -2,7 +2,7 @@
 
 Forecasts weekly new hospital admissions for COVID-19, influenza and RSV 1–4 weeks ahead for the 50 US states
 and DC, with 80% and 95% prediction intervals, from CDC's NHSN Weekly Hospital Respiratory Data. Built for a
-hospital capacity-planning dashboard in Power BI.
+hospital capacity-planning dashboard in Tableau.
 
 **Result:** on the 2025–26 test season, a pooled LightGBM quantile model beat carrying the last reported value
 forward for all three viruses at 1–3 weeks ahead (influenza MAE 29.7 vs 40.2 at 1 week, winning in every state).
@@ -27,7 +27,7 @@ flowchart LR
     D --> E[Calibrate intervals<br/>on the previous season]
     E --> F[Score vs baselines<br/>MAE, coverage, bootstrap CI]
     E --> G[Live forecasts<br/>logged before the weeks happen]
-    F --> H[Power BI tables]
+    F --> H[Tableau dashboard tables]
     G --> H
 ```
 
@@ -52,7 +52,7 @@ src/
   calibrate.py  conformalized quantile regression offsets
   evaluate.py   MAE, coverage, interval score, bootstrap CI, states won
   forecast.py   live forecasts and the forecast log
-  export.py     Power BI tables
+  export.py     Tableau dashboard tables
   run.py        the whole pipeline
 scripts/run_pipeline.py
 tests/          pytest, synthetic data only
@@ -61,7 +61,7 @@ notebooks/
   02_results.ipynb
 reports/        every number in this README and RESULTS.md, as JSON
 forecasts/log/  forecasts saved before their target weeks
-dashboard/      Power BI tables and build guide
+dashboard/      Tableau tables and build guide
 ```
 
 ## Run it
