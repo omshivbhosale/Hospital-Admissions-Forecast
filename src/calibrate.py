@@ -57,3 +57,26 @@ def apply_offsets(preds: pd.DataFrame, offsets: dict) -> pd.DataFrame:
     p["b1"] = np.expm1(p["y_now"])
     p["b2"] = np.expm1(p["y_ref"])
     return p
+
+
+def coverage(y, lo, hi) -> float:
+    return float(((y >= lo) & (y <= hi)).mean())
+
+
+def interval_diagnosis(prev: pd.DataFrame, preds: pd.DataFrame, offsets: dict) -> dict:
+    """Why a season's coverage missed its target: raw model coverage in the season the offset came from and in
+    this one, the offset used, and the offset this season would have needed. The last is computed in hindsight
+    for the explanation only; it is never used to make or score a forecast.
+    """
+    out = {}
+    for (virus, horizon), p in preds.groupby(["virus", "horizon"], sort=True):
+        q = prev[(prev["virus"] == virus) & (prev["horizon"] == horizon)]
+        rec = {}
+        for level, (lo_q, hi_q) in INTERVALS.items():
+            lo, hi = f"q{lo_q}", f"q{hi_q}"
+            rec[f"raw_coverage{level}_previous_season"] = coverage(q["y"], q[lo], q[hi]) if len(q) else None
+            rec[f"raw_coverage{level}"] = coverage(p["y"], p[lo], p[hi])
+            rec[f"offset{level}_used"] = offsets[(virus, horizon)][level]
+            rec[f"offset{level}_needed_in_hindsight"] = cqr_offset(p["y"].to_numpy(), p[lo].to_numpy(), p[hi].to_numpy(), level / 100)
+        out[f"{virus} h{horizon}"] = rec
+    return out

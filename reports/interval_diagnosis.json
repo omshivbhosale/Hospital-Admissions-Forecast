@@ -1,0 +1,246 @@
+{
+  "validation": {
+    "covid h1": {
+      "raw_coverage80_previous_season": 0.7617,
+      "raw_coverage80": 0.702,
+      "offset80_used": 0.0163,
+      "offset80_needed_in_hindsight": 0.0645,
+      "raw_coverage95_previous_season": 0.9201,
+      "raw_coverage95": 0.8912,
+      "offset95_used": 0.0579,
+      "offset95_needed_in_hindsight": 0.1014
+    },
+    "covid h2": {
+      "raw_coverage80_previous_season": 0.7142,
+      "raw_coverage80": 0.6773,
+      "offset80_used": 0.053,
+      "offset80_needed_in_hindsight": 0.1183,
+      "raw_coverage95_previous_season": 0.8974,
+      "raw_coverage95": 0.8643,
+      "offset95_used": 0.0833,
+      "offset95_needed_in_hindsight": 0.223
+    },
+    "covid h3": {
+      "raw_coverage80_previous_season": 0.6682,
+      "raw_coverage80": 0.6259,
+      "offset80_used": 0.1004,
+      "offset80_needed_in_hindsight": 0.1979,
+      "raw_coverage95_previous_season": 0.8695,
+      "raw_coverage95": 0.8307,
+      "offset95_used": 0.1405,
+      "offset95_needed_in_hindsight": 0.3853
+    },
+    "covid h4": {
+      "raw_coverage80_previous_season": 0.6078,
+      "raw_coverage80": 0.5813,
+      "offset80_used": 0.1431,
+      "offset80_needed_in_hindsight": 0.267,
+      "raw_coverage95_previous_season": 0.8446,
+      "raw_coverage95": 0.79,
+      "offset95_used": 0.1974,
+      "offset95_needed_in_hindsight": 0.5336
+    },
+    "flu h1": {
+      "raw_coverage80_previous_season": 0.6131,
+      "raw_coverage80": 0.6824,
+      "offset80_used": 0.1612,
+      "offset80_needed_in_hindsight": 0.1174,
+      "raw_coverage95_previous_season": 0.8612,
+      "raw_coverage95": 0.8947,
+      "offset95_used": 0.1761,
+      "offset95_needed_in_hindsight": 0.146
+    },
+    "flu h2": {
+      "raw_coverage80_previous_season": 0.5234,
+      "raw_coverage80": 0.631,
+      "offset80_used": 0.3335,
+      "offset80_needed_in_hindsight": 0.2266,
+      "raw_coverage95_previous_season": 0.8039,
+      "raw_coverage95": 0.862,
+      "offset95_used": 0.353,
+      "offset95_needed_in_hindsight": 0.4123
+    },
+    "flu h3": {
+      "raw_coverage80_previous_season": 0.4434,
+      "raw_coverage80": 0.5674,
+      "offset80_used": 0.6353,
+      "offset80_needed_in_hindsight": 0.3988,
+      "raw_coverage95_previous_season": 0.7285,
+      "raw_coverage95": 0.8035,
+      "offset95_used": 0.6072,
+      "offset95_needed_in_hindsight": 0.6091
+    },
+    "flu h4": {
+      "raw_coverage80_previous_season": 0.4042,
+      "raw_coverage80": 0.5086,
+      "offset80_used": 0.9131,
+      "offset80_needed_in_hindsight": 0.5806,
+      "raw_coverage95_previous_season": 0.6606,
+      "raw_coverage95": 0.7549,
+      "offset95_used": 0.954,
+      "offset95_needed_in_hindsight": 0.816
+    },
+    "rsv h1": {
+      "raw_coverage80_previous_season": 0.8435,
+      "raw_coverage80": 0.6017,
+      "offset80_used": null,
+      "offset80_needed_in_hindsight": 0.2272,
+      "raw_coverage95_previous_season": 0.9739,
+      "raw_coverage95": 0.8128,
+      "offset95_used": null,
+      "offset95_needed_in_hindsight": 0.6326
+    },
+    "rsv h2": {
+      "raw_coverage80_previous_season": 0.7162,
+      "raw_coverage80": 0.529,
+      "offset80_used": null,
+      "offset80_needed_in_hindsight": 0.3974,
+      "raw_coverage95_previous_season": 0.9694,
+      "raw_coverage95": 0.7686,
+      "offset95_used": null,
+      "offset95_needed_in_hindsight": 0.9883
+    },
+    "rsv h3": {
+      "raw_coverage80_previous_season": 0.7069,
+      "raw_coverage80": 0.5146,
+      "offset80_used": null,
+      "offset80_needed_in_hindsight": 0.6198,
+      "raw_coverage95_previous_season": 0.9655,
+      "raw_coverage95": 0.7667,
+      "offset95_used": null,
+      "offset95_needed_in_hindsight": 1.3569
+    },
+    "rsv h4": {
+      "raw_coverage80_previous_season": 0.7137,
+      "raw_coverage80": 0.4567,
+      "offset80_used": null,
+      "offset80_needed_in_hindsight": 0.8477,
+      "raw_coverage95_previous_season": 0.9515,
+      "raw_coverage95": 0.7271,
+      "offset95_used": null,
+      "offset95_needed_in_hindsight": 1.9749
+    }
+  },
+  "test": {
+    "covid h1": {
+      "raw_coverage80_previous_season": 0.702,
+      "raw_coverage80": 0.7114,
+      "offset80_used": 0.0645,
+      "offset80_needed_in_hindsight": 0.0688,
+      "raw_coverage95_previous_season": 0.8912,
+      "raw_coverage95": 0.8824,
+      "offset95_used": 0.1014,
+      "offset95_needed_in_hindsight": 0.1786
+    },
+    "covid h2": {
+      "raw_coverage80_previous_season": 0.6773,
+      "raw_coverage80": 0.6556,
+      "offset80_used": 0.1183,
+      "offset80_needed_in_hindsight": 0.1292,
+      "raw_coverage95_previous_season": 0.8643,
+      "raw_coverage95": 0.8609,
+      "offset95_used": 0.223,
+      "offset95_needed_in_hindsight": 0.2652
+    },
+    "covid h3": {
+      "raw_coverage80_previous_season": 0.6259,
+      "raw_coverage80": 0.6045,
+      "offset80_used": 0.1979,
+      "offset80_needed_in_hindsight": 0.2245,
+      "raw_coverage95_previous_season": 0.8307,
+      "raw_coverage95": 0.8272,
+      "offset95_used": 0.3853,
+      "offset95_needed_in_hindsight": 0.3911
+    },
+    "covid h4": {
+      "raw_coverage80_previous_season": 0.5813,
+      "raw_coverage80": 0.552,
+      "offset80_used": 0.267,
+      "offset80_needed_in_hindsight": 0.349,
+      "raw_coverage95_previous_season": 0.79,
+      "raw_coverage95": 0.7654,
+      "offset95_used": 0.5336,
+      "offset95_needed_in_hindsight": 0.5239
+    },
+    "flu h1": {
+      "raw_coverage80_previous_season": 0.6824,
+      "raw_coverage80": 0.7192,
+      "offset80_used": 0.1174,
+      "offset80_needed_in_hindsight": 0.0675,
+      "raw_coverage95_previous_season": 0.8947,
+      "raw_coverage95": 0.9227,
+      "offset95_used": 0.146,
+      "offset95_needed_in_hindsight": 0.0804
+    },
+    "flu h2": {
+      "raw_coverage80_previous_season": 0.631,
+      "raw_coverage80": 0.6963,
+      "offset80_used": 0.2266,
+      "offset80_needed_in_hindsight": 0.1291,
+      "raw_coverage95_previous_season": 0.862,
+      "raw_coverage95": 0.9064,
+      "offset95_used": 0.4123,
+      "offset95_needed_in_hindsight": 0.168
+    },
+    "flu h3": {
+      "raw_coverage80_previous_season": 0.5674,
+      "raw_coverage80": 0.6615,
+      "offset80_used": 0.3988,
+      "offset80_needed_in_hindsight": 0.235,
+      "raw_coverage95_previous_season": 0.8035,
+      "raw_coverage95": 0.8849,
+      "offset95_used": 0.6091,
+      "offset95_needed_in_hindsight": 0.2509
+    },
+    "flu h4": {
+      "raw_coverage80_previous_season": 0.5086,
+      "raw_coverage80": 0.6208,
+      "offset80_used": 0.5806,
+      "offset80_needed_in_hindsight": 0.3167,
+      "raw_coverage95_previous_season": 0.7549,
+      "raw_coverage95": 0.8694,
+      "offset95_used": 0.816,
+      "offset95_needed_in_hindsight": 0.3678
+    },
+    "rsv h1": {
+      "raw_coverage80_previous_season": 0.6017,
+      "raw_coverage80": 0.7288,
+      "offset80_used": 0.2272,
+      "offset80_needed_in_hindsight": 0.0626,
+      "raw_coverage95_previous_season": 0.8128,
+      "raw_coverage95": 0.9175,
+      "offset95_used": 0.6326,
+      "offset95_needed_in_hindsight": 0.0807
+    },
+    "rsv h2": {
+      "raw_coverage80_previous_season": 0.529,
+      "raw_coverage80": 0.6859,
+      "offset80_used": 0.3974,
+      "offset80_needed_in_hindsight": 0.116,
+      "raw_coverage95_previous_season": 0.7686,
+      "raw_coverage95": 0.9005,
+      "offset95_used": 0.9883,
+      "offset95_needed_in_hindsight": 0.1485
+    },
+    "rsv h3": {
+      "raw_coverage80_previous_season": 0.5146,
+      "raw_coverage80": 0.6667,
+      "offset80_used": 0.6198,
+      "offset80_needed_in_hindsight": 0.1668,
+      "raw_coverage95_previous_season": 0.7667,
+      "raw_coverage95": 0.9016,
+      "offset95_used": 1.3569,
+      "offset95_needed_in_hindsight": 0.1624
+    },
+    "rsv h4": {
+      "raw_coverage80_previous_season": 0.4567,
+      "raw_coverage80": 0.636,
+      "offset80_used": 0.8477,
+      "offset80_needed_in_hindsight": 0.2525,
+      "raw_coverage95_previous_season": 0.7271,
+      "raw_coverage95": 0.8701,
+      "offset95_used": 1.9749,
+      "offset95_needed_in_hindsight": 0.2872
+    }
+  }
+}

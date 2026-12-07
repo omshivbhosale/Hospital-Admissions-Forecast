@@ -10,8 +10,13 @@ hospital capacity-planning dashboard in Tableau.
 
 **Result:** on the 2025–26 test season, a pooled LightGBM quantile model beat carrying the last reported value
 forward for all three viruses at 1–3 weeks ahead (influenza MAE 29.7 vs 40.2 at 1 week, winning in every state).
-On the 2024–25 validation season only influenza held up, so the gain is established for influenza and still
-open for COVID-19 and RSV. Full results, including where it failed: [RESULTS.md](RESULTS.md).
+Further ahead, the advantage holds for influenza (26–27% lower error at every horizon from 1 to 4 weeks) and
+grows for RSV (13% lower at 1 week, 33% at 4), but fades for COVID-19 (17% at 1 week, 8% at 4 weeks, where it is
+no longer clear of chance). Against the CDC's own ensemble forecasts (FluSight for influenza, the COVID-19 and RSV
+Forecast Hubs), it is in the same range on the weighted interval score (WIS) for influenza and COVID-19, clearly
+better for COVID-19 at 1 week, and worse for RSV because its RSV intervals are too wide. On the 2024–25
+validation season only influenza held up against the simple baseline, so that gain is established for influenza
+and still open for COVID-19 and RSV. Full results, including where it failed: [RESULTS.md](RESULTS.md).
 
 ## Test season at a glance (50 states + DC, MAE in admissions per state-week)
 
@@ -20,6 +25,27 @@ open for COVID-19 and RSV. Full results, including where it failed: [RESULTS.md]
 | COVID-19 | 10.8 / 13.1 | 14.8 / 19.6 | 20.7 / 26.2 | 29.8 / 32.4 | 0.76–0.80 |
 | Influenza | 29.7 / 40.2 | 51.3 / 69.4 | 67.4 / 92.4 | 80.3 / 109.9 | 0.84–0.89 |
 | RSV | 9.0 / 10.3 | 12.2 / 15.6 | 14.8 / 20.9 | 17.5 / 26.2 | 0.91–0.97 |
+
+## Against the CDC forecast hubs (test season)
+
+Model WIS divided by the hub ensemble's WIS on the same state-weeks; below 1 means this model scored better.
+\* marks a difference whose 95% bootstrap interval excludes zero.
+
+| Virus (benchmark) | 1 week | 2 weeks | 3 weeks | 4 weeks |
+|---|---|---|---|---|
+| COVID-19 (COVID-19 Forecast Hub ensemble) | 0.87* | 0.92 | 0.96 | 1.03 |
+| Influenza (FluSight ensemble) | 0.94 | 0.90 | 0.89 | 0.94 |
+| RSV (RSV Forecast Hub ensemble) | 1.02 | 1.17* | 1.23* | 1.51* |
+
+The ensembles forecast in real time from data as first reported, while these backtests use revised data, which
+favors this model; read near-ties as "in the same range". RSV medians beat the ensemble at every horizon, but the
+intervals are too wide, which costs it on WIS.
+
+**Why the COVID-19 and RSV intervals miss:** calibration is already per virus and horizon, with each interval
+offset learned on the previous season. Seasons differ: validation was a much harder RSV season than test, so the
+RSV offsets were 3–4 times larger than test needed (80% coverage 0.91–0.97). Test was slightly harder than
+validation for COVID-19, so its offsets were a little small (0.76–0.80). Details and the fix left for the live
+log: [RESULTS.md](RESULTS.md#why-the-covid-19-and-rsv-intervals-miss-their-targets).
 
 ## Dashboard
 
@@ -43,7 +69,7 @@ flowchart LR
     B --> C[Clean<br/>one row per state-week<br/>2024 gap flagged]
     C --> D[Rolling backtest<br/>refit every 4 weeks<br/>on reported weeks only]
     D --> E[Calibrate intervals<br/>on the previous season]
-    E --> F[Score vs baselines<br/>MAE, coverage, bootstrap CI]
+    E --> F[Score vs baselines and<br/>CDC hub ensembles<br/>MAE, WIS, coverage, bootstrap CI]
     E --> G[Live forecasts<br/>logged before the weeks happen]
     F --> H[Tableau dashboard tables]
     G --> H
@@ -68,7 +94,8 @@ src/
   models.py     pooled LightGBM quantile models
   rolling.py    rolling-origin backtest with refits
   calibrate.py  conformalized quantile regression offsets
-  evaluate.py   MAE, coverage, interval score, bootstrap CI, states won
+  evaluate.py   MAE, coverage, interval score, WIS, bootstrap CI, states won
+  hubs.py       CDC forecast hub ensembles: download, align, compare
   forecast.py   live forecasts and the forecast log
   export.py     Tableau dashboard tables
   run.py        the whole pipeline
@@ -100,5 +127,9 @@ score the earlier ones.
 
 [Weekly Hospital Respiratory Data (HRD) Metrics by Jurisdiction, NHSN](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/ua7e-t2fy),
 CDC, U.S. Government Works.
+
+Benchmark forecasts: the ensemble model outputs of the [FluSight](https://github.com/cdcepi/FluSight-forecast-hub),
+[COVID-19](https://github.com/CDCgov/covid19-forecast-hub) and [RSV](https://github.com/CDCgov/rsv-forecast-hub)
+forecast hubs, downloaded by `src/hubs.py` into `data/hubs/`.
 
 This is a portfolio project, not a clinical or public-health tool.

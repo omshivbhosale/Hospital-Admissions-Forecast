@@ -16,6 +16,7 @@
     "coverage95": 0.9266,
     "interval_score95": 182.2097,
     "calibrated95": true,
+    "wis": 11.5995,
     "gain_vs_b1_ci95": [
       -2.2987,
       3.393
@@ -39,6 +40,7 @@
     "coverage95": 0.8431,
     "interval_score95": 740.1919,
     "calibrated95": true,
+    "wis": 40.491,
     "gain_vs_b1_ci95": [
       -12.0266,
       13.2162
@@ -62,6 +64,7 @@
     "coverage95": 0.9102,
     "interval_score95": 276.6008,
     "calibrated95": true,
+    "wis": 18.0114,
     "gain_vs_b1_ci95": [
       -7.2587,
       3.5815
@@ -85,6 +88,7 @@
     "coverage95": 0.9,
     "interval_score95": 689.4471,
     "calibrated95": true,
+    "wis": 42.2956,
     "gain_vs_b1_ci95": [
       -25.4001,
       13.2804
@@ -108,6 +112,7 @@
     "coverage95": 0.8936,
     "interval_score95": 405.873,
     "calibrated95": true,
+    "wis": 27.0362,
     "gain_vs_b1_ci95": [
       -19.4396,
       1.9314
@@ -131,6 +136,7 @@
     "coverage95": 0.898,
     "interval_score95": 689.5246,
     "calibrated95": true,
+    "wis": 48.1639,
     "gain_vs_b1_ci95": [
       -42.3357,
       35.8506
@@ -154,6 +160,7 @@
     "coverage95": 0.8738,
     "interval_score95": 564.4306,
     "calibrated95": true,
+    "wis": 37.1204,
     "gain_vs_b1_ci95": [
       -34.9254,
       -4.2404
@@ -177,6 +184,7 @@
     "coverage95": 0.8542,
     "interval_score95": 996.9287,
     "calibrated95": true,
+    "wis": 59.4292,
     "gain_vs_b1_ci95": [
       -45.1577,
       42.8603
@@ -200,6 +208,7 @@
     "coverage95": 0.9577,
     "interval_score95": 507.6328,
     "calibrated95": true,
+    "wis": 27.7667,
     "gain_vs_b1_ci95": [
       -7.7597,
       12.2235
@@ -223,6 +232,7 @@
     "coverage95": 0.9804,
     "interval_score95": 690.9989,
     "calibrated95": true,
+    "wis": 34.2385,
     "gain_vs_b1_ci95": [
       7.9163,
       37.5084
@@ -246,6 +256,7 @@
     "coverage95": 0.9416,
     "interval_score95": 877.9377,
     "calibrated95": true,
+    "wis": 44.652,
     "gain_vs_b1_ci95": [
       -7.2538,
       30.5042
@@ -269,6 +280,7 @@
     "coverage95": 0.98,
     "interval_score95": 873.6842,
     "calibrated95": true,
+    "wis": 57.0395,
     "gain_vs_b1_ci95": [
       -2.3678,
       45.5378
@@ -292,6 +304,7 @@
     "coverage95": 0.9496,
     "interval_score95": 1000.246,
     "calibrated95": true,
+    "wis": 56.4073,
     "gain_vs_b1_ci95": [
       -9.8582,
       50.5019
@@ -315,6 +328,7 @@
     "coverage95": 0.9796,
     "interval_score95": 1024.1819,
     "calibrated95": true,
+    "wis": 74.3351,
     "gain_vs_b1_ci95": [
       10.3311,
       97.4426
@@ -338,6 +352,7 @@
     "coverage95": 0.9669,
     "interval_score95": 944.1658,
     "calibrated95": true,
+    "wis": 61.44,
     "gain_vs_b1_ci95": [
       -5.2938,
       76.373
@@ -361,6 +376,7 @@
     "coverage95": 1.0,
     "interval_score95": 1147.9119,
     "calibrated95": true,
+    "wis": 86.5091,
     "gain_vs_b1_ci95": [
       28.5975,
       125.8755
@@ -384,6 +400,7 @@
     "coverage95": 0.8128,
     "interval_score95": 372.9485,
     "calibrated95": false,
+    "wis": 13.6704,
     "gain_vs_b1_ci95": [
       -11.563,
       -1.5357
@@ -407,6 +424,7 @@
     "coverage95": 0.7647,
     "interval_score95": 448.3414,
     "calibrated95": false,
+    "wis": 19.3317,
     "gain_vs_b1_ci95": [
       -10.0299,
       6.1749
@@ -430,6 +448,7 @@
     "coverage95": 0.7686,
     "interval_score95": 558.1662,
     "calibrated95": false,
+    "wis": 21.3993,
     "gain_vs_b1_ci95": [
       -15.2116,
       -0.4938
@@ -453,6 +472,7 @@
     "coverage95": 0.74,
     "interval_score95": 729.8331,
     "calibrated95": false,
+    "wis": 30.8257,
     "gain_vs_b1_ci95": [
       -13.4903,
       9.0829
@@ -476,6 +496,7 @@
     "coverage95": 0.7667,
     "interval_score95": 665.8658,
     "calibrated95": false,
+    "wis": 29.6647,
     "gain_vs_b1_ci95": [
       -21.3848,
       -1.4345
@@ -499,6 +520,7 @@
     "coverage95": 0.7551,
     "interval_score95": 948.2087,
     "calibrated95": false,
+    "wis": 53.4327,
     "gain_vs_b1_ci95": [
       -55.0162,
       -1.6463
@@ -522,6 +544,7 @@
     "coverage95": 0.7271,
     "interval_score95": 1175.6034,
     "calibrated95": false,
+    "wis": 39.683,
     "gain_vs_b1_ci95": [
       -23.8329,
       -3.3054
@@ -545,6 +568,7 @@
     "coverage95": 0.6667,
     "interval_score95": 2214.0335,
     "calibrated95": false,
+    "wis": 83.7962,
     "gain_vs_b1_ci95": [
       -77.1835,
       -7.8072

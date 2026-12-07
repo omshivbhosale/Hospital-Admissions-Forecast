@@ -1,0 +1,422 @@
+[
+  {
+    "season": "test",
+    "virus": "covid",
+    "horizon": 1,
+    "n": 2550,
+    "weeks": 50,
+    "model_mae": 10.8911,
+    "hub_mae": 13.1892,
+    "model_wis": 5.223,
+    "hub_wis": 6.0259,
+    "relative_wis": 0.8668,
+    "hub_minus_model_wis_ci95": [
+      0.2626,
+      1.4392
+    ],
+    "model_coverage80": 0.7965,
+    "hub_coverage80": 0.7769,
+    "model_coverage95": 0.9329,
+    "hub_coverage95": 0.9263,
+    "share_of_states_model_better": 0.6471
+  },
+  {
+    "season": "test",
+    "virus": "covid",
+    "horizon": 2,
+    "n": 2499,
+    "weeks": 49,
+    "model_mae": 14.4975,
+    "hub_mae": 17.3379,
+    "model_wis": 7.1614,
+    "hub_wis": 7.7525,
+    "relative_wis": 0.9238,
+    "hub_minus_model_wis_ci95": [
+      -0.2172,
+      1.5482
+    ],
+    "model_coverage80": 0.7951,
+    "hub_coverage80": 0.8123,
+    "model_coverage95": 0.944,
+    "hub_coverage95": 0.948,
+    "share_of_states_model_better": 0.5882
+  },
+  {
+    "season": "test",
+    "virus": "covid",
+    "horizon": 3,
+    "n": 2448,
+    "weeks": 48,
+    "model_mae": 17.7804,
+    "hub_mae": 21.7328,
+    "model_wis": 9.2578,
+    "hub_wis": 9.6573,
+    "relative_wis": 0.9586,
+    "hub_minus_model_wis_ci95": [
+      -0.6238,
+      1.4712
+    ],
+    "model_coverage80": 0.8178,
+    "hub_coverage80": 0.8174,
+    "model_coverage95": 0.951,
+    "hub_coverage95": 0.9485,
+    "share_of_states_model_better": 0.4314
+  },
+  {
+    "season": "test",
+    "virus": "covid",
+    "horizon": 4,
+    "n": 2397,
+    "weeks": 47,
+    "model_mae": 21.2901,
+    "hub_mae": 25.238,
+    "model_wis": 11.549,
+    "hub_wis": 11.215,
+    "relative_wis": 1.0298,
+    "hub_minus_model_wis_ci95": [
+      -1.3176,
+      0.8683
+    ],
+    "model_coverage80": 0.8206,
+    "hub_coverage80": 0.8077,
+    "model_coverage95": 0.9583,
+    "hub_coverage95": 0.9458,
+    "share_of_states_model_better": 0.3725
+  },
+  {
+    "season": "test",
+    "virus": "flu",
+    "horizon": 1,
+    "n": 1632,
+    "weeks": 32,
+    "model_mae": 45.3946,
+    "hub_mae": 48.4026,
+    "model_wis": 20.6122,
+    "hub_wis": 21.963,
+    "relative_wis": 0.9385,
+    "hub_minus_model_wis_ci95": [
+      -1.9769,
+      5.3839
+    ],
+    "model_coverage80": 0.829,
+    "hub_coverage80": 0.8174,
+    "model_coverage95": 0.9596,
+    "hub_coverage95": 0.9473,
+    "share_of_states_model_better": 0.6471
+  },
+  {
+    "season": "test",
+    "virus": "flu",
+    "horizon": 2,
+    "n": 1581,
+    "weeks": 31,
+    "model_mae": 81.6566,
+    "hub_mae": 83.0974,
+    "model_wis": 35.2332,
+    "hub_wis": 38.9796,
+    "relative_wis": 0.9039,
+    "hub_minus_model_wis_ci95": [
+      -3.8563,
+      12.6886
+    ],
+    "model_coverage80": 0.8349,
+    "hub_coverage80": 0.7786,
+    "model_coverage95": 0.9804,
+    "hub_coverage95": 0.9121,
+    "share_of_states_model_better": 0.7451
+  },
+  {
+    "season": "test",
+    "virus": "flu",
+    "horizon": 3,
+    "n": 1530,
+    "weeks": 30,
+    "model_mae": 109.3482,
+    "hub_mae": 109.7908,
+    "model_wis": 48.55,
+    "hub_wis": 54.8299,
+    "relative_wis": 0.8855,
+    "hub_minus_model_wis_ci95": [
+      -5.6553,
+      19.9066
+    ],
+    "model_coverage80": 0.8536,
+    "hub_coverage80": 0.7634,
+    "model_coverage95": 0.9863,
+    "hub_coverage95": 0.8915,
+    "share_of_states_model_better": 0.6275
+  },
+  {
+    "season": "test",
+    "virus": "flu",
+    "horizon": 4,
+    "n": 1479,
+    "weeks": 29,
+    "model_mae": 131.8188,
+    "hub_mae": 127.3178,
+    "model_wis": 60.6744,
+    "hub_wis": 64.7609,
+    "relative_wis": 0.9369,
+    "hub_minus_model_wis_ci95": [
+      -12.4559,
+      22.5571
+    ],
+    "model_coverage80": 0.86,
+    "hub_coverage80": 0.7552,
+    "model_coverage95": 0.9912,
+    "hub_coverage95": 0.8749,
+    "share_of_states_model_better": 0.4314
+  },
+  {
+    "season": "test",
+    "virus": "rsv",
+    "horizon": 1,
+    "n": 1734,
+    "weeks": 34,
+    "model_mae": 12.1849,
+    "hub_mae": 15.0973,
+    "model_wis": 6.9662,
+    "hub_wis": 6.7961,
+    "relative_wis": 1.025,
+    "hub_minus_model_wis_ci95": [
+      -0.6883,
+      0.3501
+    ],
+    "model_coverage80": 0.9083,
+    "hub_coverage80": 0.7826,
+    "model_coverage95": 0.996,
+    "hub_coverage95": 0.9325,
+    "share_of_states_model_better": 0.2353
+  },
+  {
+    "season": "test",
+    "virus": "rsv",
+    "horizon": 2,
+    "n": 1683,
+    "weeks": 33,
+    "model_mae": 17.1482,
+    "hub_mae": 19.5153,
+    "model_wis": 10.2738,
+    "hub_wis": 8.7608,
+    "relative_wis": 1.1727,
+    "hub_minus_model_wis_ci95": [
+      -2.4641,
+      -0.5902
+    ],
+    "model_coverage80": 0.9222,
+    "hub_coverage80": 0.757,
+    "model_coverage95": 0.9976,
+    "hub_coverage95": 0.9228,
+    "share_of_states_model_better": 0.1176
+  },
+  {
+    "season": "test",
+    "virus": "rsv",
+    "horizon": 3,
+    "n": 1632,
+    "weeks": 32,
+    "model_mae": 21.3385,
+    "hub_mae": 25.6014,
+    "model_wis": 14.5432,
+    "hub_wis": 11.7928,
+    "relative_wis": 1.2332,
+    "hub_minus_model_wis_ci95": [
+      -4.7937,
+      -0.3301
+    ],
+    "model_coverage80": 0.9412,
+    "hub_coverage80": 0.7004,
+    "model_coverage95": 0.9988,
+    "hub_coverage95": 0.8824,
+    "share_of_states_model_better": 0.098
+  },
+  {
+    "season": "test",
+    "virus": "rsv",
+    "horizon": 4,
+    "n": 1581,
+    "weeks": 31,
+    "model_mae": 25.863,
+    "hub_mae": 29.857,
+    "model_wis": 21.4468,
+    "hub_wis": 14.2222,
+    "relative_wis": 1.508,
+    "hub_minus_model_wis_ci95": [
+      -10.5307,
+      -3.8927
+    ],
+    "model_coverage80": 0.957,
+    "hub_coverage80": 0.6603,
+    "model_coverage95": 1.0,
+    "hub_coverage95": 0.8533,
+    "share_of_states_model_better": 0.0392
+  },
+  {
+    "season": "validation",
+    "virus": "covid",
+    "horizon": 1,
+    "n": 2244,
+    "weeks": 44,
+    "model_mae": 23.7508,
+    "hub_mae": 29.4354,
+    "model_wis": 10.7859,
+    "hub_wis": 13.5794,
+    "relative_wis": 0.7943,
+    "hub_minus_model_wis_ci95": [
+      0.7792,
+      5.0782
+    ],
+    "model_coverage80": 0.7562,
+    "hub_coverage80": 0.7527,
+    "model_coverage95": 0.9367,
+    "hub_coverage95": 0.9269,
+    "share_of_states_model_better": 0.6471
+  },
+  {
+    "season": "validation",
+    "virus": "covid",
+    "horizon": 2,
+    "n": 2244,
+    "weeks": 44,
+    "model_mae": 37.5784,
+    "hub_mae": 36.7684,
+    "model_wis": 16.7452,
+    "hub_wis": 16.7617,
+    "relative_wis": 0.999,
+    "hub_minus_model_wis_ci95": [
+      -3.0343,
+      3.7499
+    ],
+    "model_coverage80": 0.7839,
+    "hub_coverage80": 0.8119,
+    "model_coverage95": 0.9309,
+    "hub_coverage95": 0.9425,
+    "share_of_states_model_better": 0.4118
+  },
+  {
+    "season": "validation",
+    "virus": "covid",
+    "horizon": 3,
+    "n": 2244,
+    "weeks": 44,
+    "model_mae": 56.6855,
+    "hub_mae": 45.3015,
+    "model_wis": 25.3833,
+    "hub_wis": 20.4077,
+    "relative_wis": 1.2438,
+    "hub_minus_model_wis_ci95": [
+      -9.7745,
+      -0.1354
+    ],
+    "model_coverage80": 0.7629,
+    "hub_coverage80": 0.8182,
+    "model_coverage95": 0.9158,
+    "hub_coverage95": 0.9537,
+    "share_of_states_model_better": 0.1765
+  },
+  {
+    "season": "validation",
+    "virus": "covid",
+    "horizon": 4,
+    "n": 2244,
+    "weeks": 44,
+    "model_mae": 80.3636,
+    "hub_mae": 52.1499,
+    "model_wis": 36.2731,
+    "hub_wis": 23.6557,
+    "relative_wis": 1.5334,
+    "hub_minus_model_wis_ci95": [
+      -20.4281,
+      -5.0447
+    ],
+    "model_coverage80": 0.734,
+    "hub_coverage80": 0.8316,
+    "model_coverage95": 0.8846,
+    "hub_coverage95": 0.9505,
+    "share_of_states_model_better": 0.0392
+  },
+  {
+    "season": "validation",
+    "virus": "flu",
+    "horizon": 1,
+    "n": 1377,
+    "weeks": 27,
+    "model_mae": 83.7383,
+    "hub_mae": 83.8627,
+    "model_wis": 43.737,
+    "hub_wis": 44.1858,
+    "relative_wis": 0.9898,
+    "hub_minus_model_wis_ci95": [
+      -7.0973,
+      9.91
+    ],
+    "model_coverage80": 0.817,
+    "hub_coverage80": 0.7451,
+    "model_coverage95": 0.9441,
+    "hub_coverage95": 0.8548,
+    "share_of_states_model_better": 0.7647
+  },
+  {
+    "season": "validation",
+    "virus": "flu",
+    "horizon": 2,
+    "n": 1377,
+    "weeks": 27,
+    "model_mae": 132.8987,
+    "hub_mae": 120.0131,
+    "model_wis": 66.0351,
+    "hub_wis": 67.1694,
+    "relative_wis": 0.9831,
+    "hub_minus_model_wis_ci95": [
+      -11.5439,
+      17.1853
+    ],
+    "model_coverage80": 0.801,
+    "hub_coverage80": 0.724,
+    "model_coverage95": 0.9165,
+    "hub_coverage95": 0.8308,
+    "share_of_states_model_better": 0.7059
+  },
+  {
+    "season": "validation",
+    "virus": "flu",
+    "horizon": 3,
+    "n": 1377,
+    "weeks": 27,
+    "model_mae": 177.4731,
+    "hub_mae": 153.8119,
+    "model_wis": 84.7625,
+    "hub_wis": 87.895,
+    "relative_wis": 0.9644,
+    "hub_minus_model_wis_ci95": [
+      -15.4917,
+      23.2282
+    ],
+    "model_coverage80": 0.8344,
+    "hub_coverage80": 0.7008,
+    "model_coverage95": 0.9274,
+    "hub_coverage95": 0.8119,
+    "share_of_states_model_better": 0.7843
+  },
+  {
+    "season": "validation",
+    "virus": "flu",
+    "horizon": 4,
+    "n": 1377,
+    "weeks": 27,
+    "model_mae": 214.5492,
+    "hub_mae": 189.3922,
+    "model_wis": 95.4484,
+    "hub_wis": 111.6011,
+    "relative_wis": 0.8553,
+    "hub_minus_model_wis_ci95": [
+      -6.6772,
+      41.4988
+    ],
+    "model_coverage80": 0.8366,
+    "hub_coverage80": 0.6783,
+    "model_coverage95": 0.9463,
+    "hub_coverage95": 0.7843,
+    "share_of_states_model_better": 0.8627
+  }
+]

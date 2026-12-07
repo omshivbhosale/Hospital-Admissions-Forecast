@@ -14,12 +14,13 @@ from pathlib import Path
 import pandas as pd
 
 from src.backtest import CALIBRATION, HORIZONS, TEST, VALIDATION, state_codes
-from src.calibrate import apply_offsets, season_offsets
+from src.calibrate import apply_offsets, interval_diagnosis, season_offsets
 from src.clean import latest_raw_file, load_tidy
 from src.data import download
 from src.evaluate import round_floats, score_season
 from src.export import export_tables
 from src.forecast import all_latest, log_forecasts, score_log
+from src.hubs import HUB_DIR, compare_with_hubs, download_hubs, load_hub
 from src.rolling import rolling_predictions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,7 @@ def main(final: bool = False, skip_download: bool = False) -> None:
     records = {"validation": score_season(val_scored, slices)}
     _write_json("scores_validation.json", records["validation"])
     calibration = {"validation": offsets_report(val_offsets, "calibration season 2023-11 to 2024-04")}
+    diagnosis = {"validation": interval_diagnosis(cal, val, val_offsets)}
     scored, live_offsets, live_source = [val_scored], offsets_from(val), "validation season"
 
     if final:
@@ -103,10 +105,17 @@ def main(final: bool = False, skip_download: bool = False) -> None:
         records["test"] = score_season(test_scored, slices)
         _write_json("scores_test.json", records["test"])
         calibration["test"] = offsets_report(test_offsets, "validation season 2024-11 to 2025-10")
+        diagnosis["test"] = interval_diagnosis(val, test, test_offsets)
         scored.append(test_scored)
         live_offsets, live_source = offsets_from(test), "test season"
     calibration["live"] = offsets_report(live_offsets, live_source)
     _write_json("calibration.json", calibration)
+    _write_json("interval_diagnosis.json", diagnosis)
+
+    if not skip_download or not HUB_DIR.exists():
+        download_hubs()
+    hubs = pd.concat([load_hub(v) for v in VIRUSES], ignore_index=True)
+    _write_json("hub_comparison.json", compare_with_hubs(pd.concat(scored, ignore_index=True), hubs))
 
     latest = all_latest(df, live_offsets, VIRUSES)
     log_path = log_forecasts(latest)

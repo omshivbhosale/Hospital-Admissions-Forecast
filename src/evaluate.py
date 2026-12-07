@@ -22,19 +22,39 @@ def interval_score(y, lo, hi, level: int) -> float:
     return float(score.mean())
 
 
-def bootstrap_gain(p: pd.DataFrame, n_boot: int = N_BOOT, seed: int = SEED) -> tuple[float, float]:
-    """95% interval for (B1 MAE - model MAE), resampling whole target weeks.
+def row_wis(p: pd.DataFrame, prefix: str = "") -> pd.Series:
+    """Weighted interval score of every row (lower is better), the metric the CDC forecast hubs use.
+
+    Built from the median and the 80% and 95% intervals in the columns {prefix}forecast, {prefix}lo80, ...:
+    WIS = (0.5 * |y - median| + sum over intervals of alpha / 2 * interval score) / (K + 0.5), K = 2.
+    """
+    out = 0.5 * (p["actual"] - p[f"{prefix}forecast"]).abs()
+    for level in INTERVALS:
+        alpha = 1 - level / 100
+        lo, hi, y = p[f"{prefix}lo{level}"], p[f"{prefix}hi{level}"], p["actual"]
+        score = (hi - lo) + (2 / alpha) * ((lo - y).clip(lower=0) + (y - hi).clip(lower=0))
+        out = out + alpha / 2 * score
+    return out / (len(INTERVALS) + 0.5)
+
+
+def bootstrap_diff(p: pd.DataFrame, a: str, b: str, n_boot: int = N_BOOT, seed: int = SEED) -> tuple[float, float]:
+    """95% interval for mean(a) - mean(b) over rows, resampling whole target weeks.
 
     States in the same week share an epidemic, so weeks, not rows, are the independent units.
     """
-    g = p.assign(e_m=(p["actual"] - p["forecast"]).abs(), e_b=(p["actual"] - p["b1"]).abs())
-    g = g.groupby("target_week").agg(e_m=("e_m", "sum"), e_b=("e_b", "sum"), n=("e_m", "size"))
+    g = p.groupby("target_week").agg(a=(a, "sum"), b=(b, "sum"), n=(a, "size"))
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(g), size=(n_boot, len(g)))
     n = g["n"].to_numpy()[idx].sum(axis=1)
-    gain = (g["e_b"].to_numpy()[idx].sum(axis=1) - g["e_m"].to_numpy()[idx].sum(axis=1)) / n
-    lo, hi = np.percentile(gain, [2.5, 97.5])
+    diff = (g["a"].to_numpy()[idx].sum(axis=1) - g["b"].to_numpy()[idx].sum(axis=1)) / n
+    lo, hi = np.percentile(diff, [2.5, 97.5])
     return float(lo), float(hi)
+
+
+def bootstrap_gain(p: pd.DataFrame, n_boot: int = N_BOOT, seed: int = SEED) -> tuple[float, float]:
+    """95% interval for (B1 MAE - model MAE), resampling whole target weeks."""
+    g = p.assign(e_m=(p["actual"] - p["forecast"]).abs(), e_b=(p["actual"] - p["b1"]).abs())
+    return bootstrap_diff(g, "e_b", "e_m", n_boot, seed)
 
 
 def share_of_states_won(p: pd.DataFrame) -> float:
@@ -63,6 +83,7 @@ def score_rows(p: pd.DataFrame, bootstrap: bool = True) -> dict:
         out[f"coverage{level}"] = float(inside.mean())
         out[f"interval_score{level}"] = interval_score(p["actual"], p[f"lo{level}"], p[f"hi{level}"], level)
         out[f"calibrated{level}"] = bool(p[f"calibrated{level}"].all())
+    out["wis"] = float(row_wis(p).mean())
     if bootstrap:
         lo, hi = bootstrap_gain(p)
         out["gain_vs_b1_ci95"] = [lo, hi]

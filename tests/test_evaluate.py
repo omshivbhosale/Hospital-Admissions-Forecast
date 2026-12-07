@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.evaluate import bootstrap_gain, interval_score, score_rows
+from src.evaluate import bootstrap_gain, interval_score, row_wis, score_rows
 
 
 def test_interval_score_is_width_when_inside_and_adds_a_penalty_when_outside():
@@ -32,3 +32,18 @@ def test_b2_is_compared_with_the_model_on_the_same_rows():
     assert s["n"] == 20 and s["n_b2"] == 10
     assert s["b2_mae"] == pytest.approx(6.0) and s["model_mae_b2_rows"] == pytest.approx(1.0)
     assert s["coverage80"] == 1.0 and s["share_of_states_won"] == 1.0
+
+
+def test_wis_by_hand_inside_and_outside_the_intervals():
+    p = frame(1).iloc[:1]
+    # 0.5 * 1 + 0.1 * 4 + 0.025 * 8 = 1.1, divided by K + 0.5 = 2.5
+    assert row_wis(p).iloc[0] == pytest.approx(0.44)
+    miss = p.assign(actual=20.0)
+    # 0.5 * 11 + 0.1 * (4 + 10 * 8) + 0.025 * (8 + 40 * 6) = 20.1
+    assert row_wis(miss).iloc[0] == pytest.approx(20.1 / 2.5)
+
+
+def test_wis_of_a_point_forecast_is_its_absolute_error():
+    p = frame(1).iloc[:1].assign(lo80=9.0, hi80=9.0, lo95=9.0, hi95=9.0)
+    assert row_wis(p).iloc[0] == pytest.approx(1.0)
+    assert score_rows(frame(), bootstrap=False)["wis"] == pytest.approx(0.44)

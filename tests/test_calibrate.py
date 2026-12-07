@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.calibrate import apply_offsets, cqr_offset, season_offsets
+from src.calibrate import apply_offsets, cqr_offset, interval_diagnosis, season_offsets
 
 
 def test_offset_covers_80_percent_of_calibration_points():
@@ -36,3 +36,12 @@ def test_a_narrowing_offset_never_pushes_the_median_outside():
 def test_too_few_calibration_rows_means_no_offset():
     small = preds(10).assign(jurisdiction="MI")
     assert season_offsets(small) == {80: None, 95: None, "n": 10}
+
+
+def test_diagnosis_reports_raw_coverage_and_offsets_per_virus_and_horizon():
+    def season(y):
+        return pd.DataFrame({"virus": "flu", "horizon": 1, "y": y, "q0.025": 0.0, "q0.1": 0.0, "q0.9": 1.0, "q0.975": 2.0})
+    prev, now = season([0.5, 0.5, 3.0, 3.0]), season([0.5, 0.5, 0.5, 0.5])
+    d = interval_diagnosis(prev, now, {("flu", 1): {80: 0.3, 95: 0.1}})["flu h1"]
+    assert d["raw_coverage80_previous_season"] == 0.5 and d["raw_coverage80"] == 1.0
+    assert d["offset80_used"] == 0.3 and d["offset80_needed_in_hindsight"] < 0
