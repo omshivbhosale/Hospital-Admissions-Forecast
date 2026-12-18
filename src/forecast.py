@@ -1,6 +1,6 @@
 """Forward forecasts from the latest reported week, and a log that scores them once the weeks are reported.
 
-The log is the project's cleanest test: every forecast is saved before its target week happens, and
+The log is the project's cleanest test: every forecast is saved before CDC reports its target week, and
 nothing about the model changes after seeing how it did.
 """
 

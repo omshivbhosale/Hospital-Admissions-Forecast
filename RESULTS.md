@@ -33,7 +33,7 @@ Every number below comes from `reports/`, written by `python -m scripts.run_pipe
 | Calibration | 2023-11-01 to 2024-04-30 | Interval offsets for validation |
 | Validation | 2024-11-01 to 2025-10-31 | Every modeling choice; interval offsets for test |
 | Test | 2025-11-01 to 2026-10-31 | Final scores; interval offsets for live forecasts |
-| Live | from 2026-11-01 | Forecasts logged before the weeks happen, scored as CDC reports them |
+| Live | from 2026-11-01 | Forecasts logged before CDC reports the weeks, scored as CDC reports them |
 
 **Baselines:** B1 carries the last reported value forward; B2 uses the same week one year earlier.
 
@@ -276,10 +276,11 @@ Michigan is reported as a slice of the same test run; nothing was tuned on it.
 
 ## Live evaluation
 
-The pipeline saves each week's forward forecasts to `forecasts/log/` before the target weeks happen, and never
+The pipeline saves each week's forward forecasts to `forecasts/log/` before CDC reports the target weeks, and never
 overwrites a saved week. `reports/live_scores.json` scores them as CDC reports those weeks. The first log is from
-origin 2026-11-14 (612 forecasts: 51 jurisdictions, 3 viruses, 4 horizons); no target week had been reported yet
-at the time of writing.
+origin 2026-11-14 (612 forecasts: 51 jurisdictions, 3 viruses, 4 horizons; no target week had been reported yet
+when it was saved on 2026-11-29, although the first two target weeks had already ended). From December 2026 a
+GitHub Action does this every Friday; current scores are in [LIVE.md](LIVE.md).
 
 ## Limitations
 

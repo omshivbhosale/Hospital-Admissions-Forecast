@@ -1,12 +1,16 @@
 # Hospital Admissions Forecasting (COVID-19, Influenza, RSV)
 
 [![tests](https://github.com/omshivbhosale/Hospital-Admissions-Forecast/actions/workflows/tests.yml/badge.svg)](https://github.com/omshivbhosale/Hospital-Admissions-Forecast/actions/workflows/tests.yml)
+[![weekly forecast](https://github.com/omshivbhosale/Hospital-Admissions-Forecast/actions/workflows/weekly.yml/badge.svg)](https://github.com/omshivbhosale/Hospital-Admissions-Forecast/actions/workflows/weekly.yml)
 
 Forecasts weekly new hospital admissions for COVID-19, influenza and RSV 1–4 weeks ahead for the 50 US states
 and DC, with 80% and 95% prediction intervals, from CDC's NHSN Weekly Hospital Respiratory Data. Built for a
 hospital capacity-planning dashboard in Tableau.
 
 **Interactive dashboard:** [Hospital Admissions Forecast on Tableau Public](https://public.tableau.com/app/profile/omkar.bhosale6092/viz/HospitalAdmissionsForecast/1Next4weeks)
+
+**Live track record:** every Friday, after CDC updates its data, a [GitHub Action](.github/workflows/weekly.yml) saves the next 4 weeks of
+forecasts and scores the earlier ones against what CDC reported. Results so far: [LIVE.md](LIVE.md).
 
 **Result:** on the 2025–26 test season, a pooled LightGBM quantile model beat carrying the last reported value
 forward for all three viruses at 1–3 weeks ahead (influenza MAE 29.7 vs 40.2 at 1 week, winning in every state).
@@ -70,7 +74,7 @@ flowchart LR
     C --> D[Rolling backtest<br/>refit every 4 weeks<br/>on reported weeks only]
     D --> E[Calibrate intervals<br/>on the previous season]
     E --> F[Score vs baselines and<br/>CDC hub ensembles<br/>MAE, WIS, coverage, bootstrap CI]
-    E --> G[Live forecasts<br/>logged before the weeks happen]
+    E --> G[Live forecasts<br/>logged before CDC reports the weeks]
     F --> H[Tableau dashboard tables]
     G --> H
 ```
@@ -80,8 +84,8 @@ flowchart LR
 - **No look-ahead:** every forecast comes from a model trained only on weeks reported before its origin, and a
   test enforces it.
 - **Honest evaluation:** modeling choices on the 2024–25 season, final scores on 2025–26, intervals for each
-  season calibrated on the season before. Forecasts from November 2026 onwards are logged before the target
-  weeks happen and scored as CDC reports them (`forecasts/log/`).
+  season calibrated on the season before. Forecasts from November 2026 onwards are logged before CDC reports the
+  target weeks, and scored once it does (`forecasts/log/`, [LIVE.md](LIVE.md)).
 - **2024 reporting gap:** May–October 2024 had voluntary reporting, so those weeks are masked and never scored.
 
 ## Project structure
@@ -97,6 +101,7 @@ src/
   evaluate.py   MAE, coverage, interval score, WIS, bootstrap CI, states won
   hubs.py       CDC forecast hub ensembles: download, align, compare
   forecast.py   live forecasts and the forecast log
+  weekly.py     the weekly live run (GitHub Actions)
   export.py     Tableau dashboard tables
   run.py        the whole pipeline
 scripts/run_pipeline.py
@@ -105,7 +110,8 @@ notebooks/
   01_data_exploration.ipynb
   02_results.ipynb
 reports/        every number in this README and RESULTS.md, as JSON
-forecasts/log/  forecasts saved before their target weeks
+forecasts/log/  forecasts saved before CDC reported their target weeks
+LIVE.md         live scores and the newest forecast, written by the weekly run
 dashboard/      Tableau workbook (.twbx), its tables, screenshots
 ```
 
@@ -120,8 +126,8 @@ python -m pytest -q
 python -m scripts.run_pipeline --final    # download, backtests, scores, live forecasts, dashboard tables
 ```
 
-A full run takes about 30 minutes on a laptop (about 2,000 small models). Rerun weekly to log new forecasts and
-score the earlier ones.
+A full run takes about 30 minutes on a laptop (about 2,000 small models). The weekly run
+(`python -m src.weekly`) takes under a minute: it only makes the new forecasts and scores the earlier ones.
 
 ## Data
 
@@ -133,3 +139,7 @@ Benchmark forecasts: the ensemble model outputs of the [FluSight](https://github
 forecast hubs, downloaded by `src/hubs.py` into `data/hubs/`.
 
 This is a portfolio project, not a clinical or public-health tool.
+
+## License
+
+The code is under the [MIT License](LICENSE).

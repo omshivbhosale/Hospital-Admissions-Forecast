@@ -4,7 +4,7 @@ Seasons (by target week):
   calibration  2023-11 to 2024-04  sets the validation season's interval offsets
   validation   2024-11 to 2025-10  every modeling choice is judged here
   test         2025-11 to 2026-10  scored only with --final; its offsets come from validation
-  live         2026-11 onwards     forecasts logged before the weeks happen, scored as they are reported
+  live         2026-11 onwards     forecasts logged before CDC reports the weeks, scored as they are reported
 """
 
 import json

@@ -1,0 +1,43 @@
+name: weekly forecast
+
+# CDC updates the hospital data on Fridays. The Saturday run catches late updates;
+# it changes nothing if Friday's run already saved this week's forecasts.
+on:
+  schedule:
+    - cron: "23 22 * * 5"
+    - cron: "23 16 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: weekly-forecast
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Forecast the next 4 weeks and score earlier forecasts
+        run: python -m src.weekly
+
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forecasts/log reports/live_scores.json
+          [ -f LIVE.md ] && git add LIVE.md
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Weekly forecast $(date -u +%F)"
+          git pull --rebase
+          git push
