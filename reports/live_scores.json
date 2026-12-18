@@ -1,5 +1,150 @@
 {
-  "logged_origins": 1,
-  "scored_rows": 0,
-  "results": []
+  "logged_origins": 2,
+  "scored_rows": 612,
+  "results": [
+    {
+      "virus": "covid",
+      "horizon": 1,
+      "n": 51,
+      "target_weeks": [
+        "2026-11-21"
+      ],
+      "model_mae": 16.2665,
+      "b1_mae": 19.8627,
+      "coverage80": 0.8431,
+      "coverage95": 0.9608
+    },
+    {
+      "virus": "covid",
+      "horizon": 2,
+      "n": 51,
+      "target_weeks": [
+        "2026-11-28"
+      ],
+      "model_mae": 22.6529,
+      "b1_mae": 39.8627,
+      "coverage80": 0.7647,
+      "coverage95": 0.9412
+    },
+    {
+      "virus": "covid",
+      "horizon": 3,
+      "n": 51,
+      "target_weeks": [
+        "2026-12-05"
+      ],
+      "model_mae": 51.7024,
+      "b1_mae": 80.9804,
+      "coverage80": 0.6471,
+      "coverage95": 0.8824
+    },
+    {
+      "virus": "covid",
+      "horizon": 4,
+      "n": 51,
+      "target_weeks": [
+        "2026-12-12"
+      ],
+      "model_mae": 47.6551,
+      "b1_mae": 85.3922,
+      "coverage80": 0.8627,
+      "coverage95": 1.0
+    },
+    {
+      "virus": "flu",
+      "horizon": 1,
+      "n": 51,
+      "target_weeks": [
+        "2026-11-21"
+      ],
+      "model_mae": 39.7855,
+      "b1_mae": 72.1569,
+      "coverage80": 0.902,
+      "coverage95": 0.9608
+    },
+    {
+      "virus": "flu",
+      "horizon": 2,
+      "n": 51,
+      "target_weeks": [
+        "2026-11-28"
+      ],
+      "model_mae": 86.9323,
+      "b1_mae": 153.9608,
+      "coverage80": 0.8627,
+      "coverage95": 0.9412
+    },
+    {
+      "virus": "flu",
+      "horizon": 3,
+      "n": 51,
+      "target_weeks": [
+        "2026-12-05"
+      ],
+      "model_mae": 142.9785,
+      "b1_mae": 236.3922,
+      "coverage80": 0.902,
+      "coverage95": 0.9804
+    },
+    {
+      "virus": "flu",
+      "horizon": 4,
+      "n": 51,
+      "target_weeks": [
+        "2026-12-12"
+      ],
+      "model_mae": 101.8853,
+      "b1_mae": 176.1961,
+      "coverage80": 0.9608,
+      "coverage95": 1.0
+    },
+    {
+      "virus": "rsv",
+      "horizon": 1,
+      "n": 51,
+      "target_weeks": [
+        "2026-11-21"
+      ],
+      "model_mae": 6.1145,
+      "b1_mae": 8.3922,
+      "coverage80": 0.8627,
+      "coverage95": 0.9608
+    },
+    {
+      "virus": "rsv",
+      "horizon": 2,
+      "n": 51,
+      "target_weeks": [
+        "2026-11-28"
+      ],
+      "model_mae": 8.1448,
+      "b1_mae": 15.5098,
+      "coverage80": 0.8627,
+      "coverage95": 0.9216
+    },
+    {
+      "virus": "rsv",
+      "horizon": 3,
+      "n": 51,
+      "target_weeks": [
+        "2026-12-05"
+      ],
+      "model_mae": 9.639,
+      "b1_mae": 25.1961,
+      "coverage80": 0.8824,
+      "coverage95": 0.9608
+    },
+    {
+      "virus": "rsv",
+      "horizon": 4,
+      "n": 51,
+      "target_weeks": [
+        "2026-12-12"
+      ],
+      "model_mae": 14.3082,
+      "b1_mae": 33.1765,
+      "coverage80": 0.8627,
+      "coverage95": 0.9804
+    }
+  ]
 }
